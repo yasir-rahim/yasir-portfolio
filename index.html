@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Search engines -->
+  <title>Yasir Rahim | Aspiring Web Developer &amp; IT Enthusiast in Karachi</title>
+  <meta name="description" content="Portfolio of Yasir Rahim, an aspiring web developer and IT enthusiast from Karachi, Pakistan. Open to remote and on-site opportunities.">
+  <meta name="author" content="Yasir Rahim">
+  <meta name="theme-color" content="#0B0B0D">
+
+  <!-- Social sharing.
+       After publishing, change og:image to the full address, for example:
+       https://yasir-rahim.github.io/yasir-portfolio/assets/profile.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yasir Rahim | Aspiring Web Developer | IT Enthusiast">
+  <meta property="og:description" content="Build. Learn. Grow. The portfolio of Yasir Rahim, Karachi, Pakistan.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <!-- "YR" tab icon, written inline so no extra file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0D'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23D4AF37'%3EYR%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    /* Runs before the page paints. The timer makes sure the hero always appears,
+       even if a library from the internet is very slow. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () { document.documentElement.classList.add('hero-ready'); }, 2500);
+  </script>
+
+  <!-- Animation libraries. The page still works if any of these fail to load. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+  <script defer src="script.js"></script>
+  <!-- Three.js is loaded by script.js only on devices that can handle it. -->
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ Icon library (reused with <use>) ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-html" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-css" viewBox="0 0 24 24"><path d="M9 4c-2 0-3 1-3 3v2c0 2-1 3-3 3 2 0 3 1 3 3v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 2 1 3 3 3-2 0-3 1-3 3v2c0 2-1 3-3 3"/></symbol>
+    <symbol id="i-js" viewBox="0 0 24 24"><path d="M8 4c-5 4-5 12 0 16M16 4c5 4 5 12 0 16M12 11v2"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3.5-11 6.5"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 012-2h12v15H7a2 2 0 100 4h12M9 7h6M9 11h4"/></symbol>
+    <symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 15h7M9 18h4"/></symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.5h16M4 14.5h16M10 4v16"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.5-6.5"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M6.5 6.500h.01M9.500 6.500h.01M8 13h8M8 16h5"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M2 6h20v12H2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="2.500"/><path d="M4 5v14c0 1.400 3.600 2.500 8 2.500s8-1.100 8-2.500V5M4 12c0 1.400 3.600 2.500 8 2.500s8-1.100 8-2.500"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-12a7 7 0 0114 0c0 5.800-7 12-7 12z"/><circle cx="12" cy="9" r="2.500"/></symbol>
+  </svg>
+
+  <!-- ============ Navigation ============ -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Yasir Rahim, go to top">YR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="bar"></span><span class="bar"></span><span class="sr-only">Menu</span>
+      </button>
+      <nav aria-label="Main">
+        <ul id="menu" class="menu">
+          <li><a href="#home" data-link="home">Home</a></li>
+          <li><a href="#about" data-link="about">About</a></li>
+          <li><a href="#skills" data-link="skills">Skills</a></li>
+          <li><a href="#education" data-link="education">Education</a></li>
+          <li><a href="#projects" data-link="projects">Projects</a></li>
+          <li><a href="#contact" data-link="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="home" data-nav="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="ring-line ring-a"></div>
+        <div class="ring-line ring-b"></div>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="name">
+            <span class="line"><span>Yasir</span></span>
+            <span class="line"><span>Rahim</span></span>
+          </h1>
+          <p class="role" data-hero>Aspiring Web Developer | IT Enthusiast</p>
+          <p class="tagline" data-hero>Build. Learn. Grow.</p>
+          <p class="lede" data-hero>Building My Future Through Technology, Creativity, and Continuous Learning.</p>
+          <div class="actions" data-hero>
+            <a class="btn btn-gold magnetic" href="#projects">Explore My Work</a>
+            <a class="btn btn-line magnetic" href="#contact">Contact Me</a>
+          </div>
+          <p class="availability" data-hero>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            Karachi, Pakistan. Open to remote and on-site work.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orbit orbit-back" aria-hidden="true"></div>
+          <figure class="portrait">
+            <!-- If the cut-out photo is missing, the normal photo is used instead -->
+            <img src="assets/profile-cutout.webp" width="1080" height="1080"
+                 alt="Portrait of Yasir Rahim wearing a white collared shirt"
+                 fetchpriority="high"
+                 onerror="this.onerror=null;this.classList.add('is-photo');this.src='assets/profile.jpg';">
+          </figure>
+          <div class="orbit orbit-front" aria-hidden="true"></div>
+          <canvas class="orbit-3d" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section about" id="about" data-nav="about">
+      <div class="wrap">
+        <h2 class="title" data-split>About me</h2>
+
+        <p class="statement" data-scrub>I value discipline, honesty, consistency, and a willingness to learn.</p>
+
+        <div class="about-grid">
+          <figure class="about-media" data-reveal>
+            <div class="media-frame">
+              <img src="assets/workspace.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                   alt="Yasir Rahim seated at a desk with a code editor on the monitor behind him">
+            </div>
+          </figure>
+
+          <div class="about-text">
+            <p data-reveal>I am an aspiring Web Developer from Karachi, Pakistan, with a strong interest in technology, computer operations, and digital solutions.</p>
+            <p data-reveal>I am passionate about building my career in the IT industry through continuous learning and practical experience.</p>
+            <p data-reveal>My current skills include HTML, CSS fundamentals, GitHub, MS Office, and basic Linux and cybersecurity knowledge.</p>
+            <p data-reveal>Alongside web development, I have an interest in Data Entry, Data Management, and Computer Operations.</p>
+            <p data-reveal>My goal is to continuously improve my technical abilities, work on meaningful projects, and grow into a skilled IT professional.</p>
+
+            <dl class="facts" data-stagger>
+              <div data-reveal><dt>Technical interests</dt><dd>Web development, computer systems, Linux and cybersecurity</dd></div>
+              <div data-reveal><dt>Career direction</dt><dd>A career in IT, open to remote and on-site opportunities</dd></div>
+              <div data-reveal><dt>Working values</dt><dd>Discipline, honesty, consistency, willingness to learn</dd></div>
+              <div data-reveal><dt>Always learning</dt><dd>Practising regularly and using AI tools to help me learn</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Build. Learn. Grow. (pinned on desktop) ============ -->
+    <section class="manifesto" data-nav="about">
+      <div class="manifesto-pin">
+        <div class="wrap">
+          <h2 class="sr-only">Build, learn and grow</h2>
+          <ol class="creed">
+            <li><h3>Build.</h3><p>Work on meaningful projects and gain practical experience.</p></li>
+            <li><h3>Learn.</h3><p>Keep improving my technical skills, one subject at a time.</p></li>
+            <li><h3>Grow.</h3><p>Become a skilled IT professional.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="section alt" id="skills" data-nav="skills">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="title" data-split>Skills</h2>
+          <p data-reveal>Plain levels that say where I am today.</p>
+        </header>
+
+        <div class="skill-groups">
+          <div class="skill-group wide">
+            <h3>Web development</h3>
+            <ul class="skill-list three" data-stagger>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-html"/></svg>
+                <h4>HTML</h4><p class="level">Advanced</p>
+              </div></li>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-css"/></svg>
+                <h4>CSS</h4><p class="level">Beginner</p>
+              </div></li>
+              <li data-reveal><div class="card skill spotlight tilt pending">
+                <svg class="icon" aria-hidden="true"><use href="#i-js"/></svg>
+                <h4>JavaScript</h4><p class="level">Not yet learned</p>
+              </div></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Development tools</h3>
+            <ul class="skill-list" data-stagger>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>
+                <h4>Git</h4><p class="level">Advanced</p>
+              </div></li>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-repo"/></svg>
+                <h4>GitHub</h4><p class="level">Advanced</p>
+              </div></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Office skills</h3>
+            <ul class="skill-list" data-stagger>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-word"/></svg>
+                <h4>MS Word</h4><p class="level">Intermediate</p>
+              </div></li>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-excel"/></svg>
+                <h4>MS Excel</h4><p class="level">Basic to Intermediate</p>
+              </div></li>
+            </ul>
+          </div>
+
+          <div class="skill-group wide">
+            <h3>Systems and security</h3>
+            <ul class="skill-list three" data-stagger>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+                <h4>Linux Fundamentals</h4><p class="level">Basic</p>
+              </div></li>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                <h4>Cybersecurity Fundamentals</h4><p class="level">Basic fundamentals</p>
+              </div></li>
+              <li data-reveal><div class="card skill spotlight tilt">
+                <svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>
+                <h4>Nmap</h4><p class="level">Introductory</p>
+              </div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="extra" data-reveal>
+          <div class="extra-list">
+            <h3>Also in my toolkit</h3>
+            <ul>
+              <li>Basic Linux terminal commands</li>
+              <li>Familiar with <code>cd</code> and <code>ls</code></li>
+              <li>Introductory exposure to Nmap</li>
+              <li>Basic understanding of cybersecurity concepts</li>
+              <li>Using AI tools for learning and development help</li>
+            </ul>
+          </div>
+          <div class="terminal" role="img" aria-label="Example terminal showing the ls and cd commands">
+            <p><span>$</span> ls</p>
+            <p class="out">documents&nbsp;&nbsp; projects&nbsp;&nbsp; notes</p>
+            <p><span>$</span> cd projects</p>
+            <p><span>$</span> ls</p>
+            <p class="out">portfolio</p>
+            <p><span>$</span> <b class="caret"></b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Education ============ -->
+    <section class="section" id="education" data-nav="education">
+      <div class="wrap edu-grid">
+        <h2 class="title" data-split>Education</h2>
+        <div class="timeline">
+          <span class="timeline-line" aria-hidden="true"></span>
+          <ol data-stagger>
+            <li data-reveal>
+              <div class="card edu spotlight">
+                <h3>Matriculation — Science</h3>
+                <p>Sindh Board</p>
+                <p class="status done">Completed</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <div class="card edu spotlight">
+                <h3>MS Office Course</h3>
+                <p>Additional learning</p>
+                <p class="status done">Completed</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Career interests ============ -->
+    <section class="section alt" id="interests" data-nav="education">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="title" data-split>Career interests</h2>
+          <p data-reveal>Directions I want to grow in. These are interests, not job history.</p>
+        </header>
+        <ul class="interest-grid" data-stagger>
+          <li data-reveal><article class="card interest spotlight tilt">
+            <svg class="icon" aria-hidden="true"><use href="#i-window"/></svg>
+            <h3>Web Development</h3>
+            <p>Building pages with HTML and learning to style them well with CSS.</p>
+          </article></li>
+          <li data-reveal><article class="card interest spotlight tilt">
+            <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+            <h3>Data Entry</h3>
+            <p>Careful typing and record work using MS Word and Excel.</p>
+          </article></li>
+          <li data-reveal><article class="card interest spotlight tilt">
+            <svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>
+            <h3>Data Management</h3>
+            <p>Keeping information organised so it is easy to find and check.</p>
+          </article></li>
+          <li data-reveal><article class="card interest spotlight tilt">
+            <svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+            <h3>Computer Operations</h3>
+            <p>Everyday computer tasks: files, office software and keeping work in order.</p>
+          </article></li>
+          <li data-reveal><article class="card interest spotlight tilt">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>Cybersecurity</h3>
+            <p>Learning the basics of keeping systems and accounts safe.</p>
+          </article></li>
+          <li data-reveal><article class="card interest spotlight tilt">
+            <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+            <h3>Linux Fundamentals</h3>
+            <p>Getting comfortable in the terminal and understanding how systems work.</p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Projects (horizontal gallery on desktop) ============ -->
+    <section class="projects" id="projects" data-nav="projects">
+      <div class="projects-pin">
+        <div class="projects-track">
+
+          <header class="projects-intro">
+            <h2 class="title" data-split>Projects</h2>
+            <p>I am at the start of my portfolio. Here is what I am building now and what is planned next.</p>
+          </header>
+
+          <!-- ===== HOW TO ADD A PROJECT =====
+               1. Copy one whole <article class="project">...</article> block.
+               2. Change the number, title, status, description and tags.
+               3. To use a screenshot, replace the <svg> inside .shot with:
+                  <img src="assets/my-project.jpg" alt="Screenshot of my project" loading="lazy">
+               4. When you have real links, replace <p class="note"> with:
+                  <a class="btn btn-line" href="YOUR-GITHUB-REPO" target="_blank" rel="noopener noreferrer">View code</a>
+                  <a class="btn btn-gold" href="YOUR-LIVE-SITE" target="_blank" rel="noopener noreferrer">Open website</a>
+          -->
+
+          <article class="project card spotlight">
+            <div class="shot">
+              <svg viewBox="0 0 640 360" role="img" aria-label="Concept sketch of this portfolio layout">
+                <path class="faint" d="M40 36h40M400 36h30M450 36h30M500 36h30M550 36h50"/>
+                <path class="bold" d="M60 120h190M60 160h160"/>
+                <path class="faint" d="M60 200h220M60 218h180"/>
+                <rect class="fill" x="60" y="250" width="108" height="34" rx="17"/>
+                <rect x="182" y="250" width="108" height="34" rx="17"/>
+                <path d="M390 310V170a90 90 0 01180 0v140z"/>
+                <circle cx="480" cy="182" r="34"/><path d="M426 310c0-70 108-70 108 0"/>
+                <ellipse cx="480" cy="262" rx="132" ry="26" transform="rotate(-8 480 262)"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="project-meta"><span>Project 01</span><span class="status live">In progress</span></p>
+              <h3>Personal Portfolio Website</h3>
+              <p>This website: a personal portfolio with scroll animation and a light 3D scene.</p>
+              <p class="tags">HTML, CSS, AI-assisted JavaScript</p>
+              <div class="project-links"><p class="note">Code and live links will be added after publishing.</p></div>
+            </div>
+          </article>
+
+          <article class="project card spotlight">
+            <div class="shot">
+              <svg viewBox="0 0 640 360" role="img" aria-label="Concept sketch of a business website layout">
+                <path class="bold" d="M40 40h70"/><path class="faint" d="M430 40h40M490 40h40M550 40h50"/>
+                <rect x="40" y="70" width="560" height="140" rx="8"/>
+                <path class="bold" d="M180 122h280"/><path class="faint" d="M220 148h200"/>
+                <rect class="fill" x="270" y="166" width="100" height="26" rx="13"/>
+                <rect x="40" y="232" width="174" height="96" rx="8"/><rect x="233" y="232" width="174" height="96" rx="8"/><rect x="426" y="232" width="174" height="96" rx="8"/>
+                <path class="faint" d="M60 292h110M60 308h80M253 292h110M253 308h80M446 292h110M446 308h80"/>
+                <circle cx="76" cy="260" r="14"/><circle cx="269" cy="260" r="14"/><circle cx="462" cy="260" r="14"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="project-meta"><span>Project 02</span><span class="status">Planned</span></p>
+              <h3>Business Website Demo</h3>
+              <p>A demo showing what a clean, responsive website for a small business could look like.</p>
+              <p class="tags">HTML, CSS</p>
+              <div class="project-links"><p class="note">Not started yet.</p></div>
+            </div>
+          </article>
+
+          <article class="project card spotlight">
+            <div class="shot">
+              <svg viewBox="0 0 640 360" role="img" aria-label="Concept sketch of a data entry dashboard layout">
+                <rect x="30" y="28" width="120" height="304" rx="8"/>
+                <path class="bold" d="M52 62h60"/><path class="faint" d="M52 100h76M52 128h76M52 156h76M52 184h76"/>
+                <rect x="170" y="28" width="138" height="78" rx="8"/><rect x="321" y="28" width="138" height="78" rx="8"/><rect x="472" y="28" width="138" height="78" rx="8"/>
+                <path class="bold" d="M188 76h60M339 76h60M490 76h60"/>
+                <rect x="170" y="126" width="440" height="206" rx="8"/>
+                <path class="faint" d="M170 164h440M170 198h440M170 232h440M170 266h440M170 300h440M270 126v206M430 126v206"/>
+                <path class="bold" d="M188 146h50M288 146h80M448 146h60"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="project-meta"><span>Project 03</span><span class="status">Planned</span></p>
+              <h3>Data Entry Management Dashboard</h3>
+              <p>A dashboard for entering, organising and reviewing records.</p>
+              <p class="tags">HTML, CSS</p>
+              <div class="project-links"><p class="note">Not started yet.</p></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section contact" id="contact" data-nav="contact">
+      <div class="wrap">
+        <div class="card contact-card spotlight" data-reveal>
+          <div class="contact-intro">
+            <h2 class="title" data-split>Get in touch</h2>
+            <p>I am open to remote and on-site opportunities, and happy to hear from you.</p>
+            <div class="actions">
+              <a class="btn btn-gold magnetic" href="mailto:yasirrahim1499@gmail.com?subject=Hello%20Yasir">Email me</a>
+              <button class="btn btn-line magnetic" type="button" data-copy="yasirrahim1499@gmail.com">Copy email address</button>
+            </div>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <address class="contact-details">
+            <p class="who">Yasir Rahim</p>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Karachi, Pakistan</span></p>
+            <a href="mailto:yasirrahim1499@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>yasirrahim1499@gmail.com</span></a>
+            <a href="https://github.com/yasir-rahim" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-repo"/></svg><span>github.com/yasir-rahim</span></a>
+          </address>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <p class="motto">Designed with passion. Built with purpose.</p>
+      <div class="footer-row">
+        <p>© 2026 Yasir Rahim. All Rights Reserved.</p>
+        <p class="footer-links">
+          <a href="https://github.com/yasir-rahim" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:yasirrahim1499@gmail.com">Email</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
