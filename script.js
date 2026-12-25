@@ -418,7 +418,7 @@
   function buildOrbit() {
     const THREE = window.THREE;
     const holder = $('.hero-visual');
-    const portrait = $('.portrait');
+    const portrait = $('.globe-core');
     const canvas = $('.orbit-3d');
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -431,11 +431,11 @@
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));
     const warm = new THREE.DirectionalLight(0xffe6a8, 1.5);
     warm.position.set(-3, 4, 5);
-    const cool = new THREE.DirectionalLight(0x4a6cd4, 1.2);
+    const cool = new THREE.DirectionalLight(0xffb020, 1.2);
     cool.position.set(5, -1, -3);
     scene.add(warm, cool);
 
-    const gold = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.55, roughness: 0.32, emissive: 0x3d2c06 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xf0b429, metalness: 0.55, roughness: 0.32, emissive: 0x3d2c06 });
     const orbit = new THREE.Group();
     scene.add(orbit);
 
@@ -444,6 +444,22 @@
     const occluder = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ colorWrite: false }));
     occluder.renderOrder = -1;
     scene.add(occluder);
+
+    // Dotted gold globe: rough continents as ovals [lat, lon, half-height, half-width]
+    const land = [[8, 20, 32, 25], [52, 15, 15, 28], [48, 90, 26, 60], [22, 78, 14, 10], [45, -100, 22, 36], [-15, -60, 30, 17], [-25, 134, 13, 20]];
+    const dots = [], rad = Math.PI / 180;
+    for (let la = -80; la <= 80; la += 4) {
+      for (let lo = -180; lo < 180; lo += 4 / Math.cos(la * rad)) {
+        if (land.some(([a, o, y, x]) => ((la - a) / y) ** 2 + ((lo - o) / x) ** 2 < 1)) {
+          dots.push(Math.cos(la * rad) * Math.sin(lo * rad), Math.sin(la * rad), Math.cos(la * rad) * Math.cos(lo * rad));
+        }
+      }
+    }
+    const landShape = new THREE.BufferGeometry();
+    landShape.setAttribute('position', new THREE.Float32BufferAttribute(dots, 3));
+    const globe = new THREE.Points(landShape, new THREE.PointsMaterial({ color: 0xffd36a, size: 0.04 }));
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xf0b429, wireframe: true, transparent: true, opacity: 0.14 })));
+    scene.add(globe);
 
     let ringA, ringB, beads = [];
 
@@ -486,16 +502,15 @@
       const centreY = -(portrait.offsetHeight / 2 - canvas.offsetTop - height / 2) / 100;
 
       const arch = new THREE.Shape();
-      arch.moveTo(-w / 2, -h / 2);
-      arch.lineTo(-w / 2, h / 2 - w / 2);
-      arch.absarc(0, h / 2 - w / 2, w / 2, Math.PI, 0, true);
-      arch.lineTo(w / 2, -h / 2);
+      arch.absarc(0, 0, w / 2, 0, Math.PI * 2);
       occluder.geometry.dispose();
       occluder.geometry = new THREE.ShapeGeometry(arch, 40);
       occluder.position.set(centreX, centreY, 0);
 
       clearRings();
-      orbit.position.set(centreX, centreY - h * 0.23, 0);
+      orbit.position.set(centreX, centreY, 0);
+      globe.position.set(centreX, centreY, 0);
+      globe.scale.setScalar(w / 2);
 
       ringA = new THREE.Mesh(new THREE.TorusGeometry(w * 0.63, 0.017, 8, 140), gold);
       ringA.rotation.set(-1.34, -0.04, -0.13);
@@ -520,7 +535,7 @@
     }
     const dustGeometry = new THREE.BufferGeometry();
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(points, 3));
-    const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({ color: 0xd4af37, size: 0.035, transparent: true, opacity: 0.55 }));
+    const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({ color: 0xf0b429, size: 0.035, transparent: true, opacity: 0.55 }));
     scene.add(dust);
 
     let mouseX = 0, mouseY = 0, time = 0;
@@ -548,6 +563,7 @@
         mesh.rotation.set(time * 0.3 + i, time * 0.4, 0);
         mesh.position.y = mesh.userData.y + Math.sin(time * 0.8 + i * 2) * 0.12;
       });
+      globe.rotation.set(0.3, time * 0.35 + mouseX, 0);
       dust.rotation.z = time * 0.015;
       renderer.render(scene, camera);
     }

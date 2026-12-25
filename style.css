@@ -502,3 +502,52 @@ code { font-family: var(--mono); color: var(--gold-light); background: rgba(212,
 .dot { position: fixed; left: 0; top: 0; z-index: 151; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gold-light); pointer-events: none; opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+
+/* ---------- 17. Gold theme from the reference images ---------- */
+:root { --bg: #050505; --bg-2: #0c0a06; --card: #100e09; --gold: #f0b429; --gold-light: #ffd36a; --gold-soft: rgba(240, 180, 41, .38); --navy: #1c1403; }
+.glow { background: radial-gradient(40% 50% at 66% 45%, rgba(240, 180, 41, .2), transparent 70%), radial-gradient(35% 35% at 5% 95%, rgba(240, 180, 41, .16), transparent 70%); }
+.ring-line { border-color: rgba(240, 180, 41, .26); box-shadow: 0 0 24px rgba(240, 180, 41, .16); }
+.manifesto { background: radial-gradient(60% 55% at 70% 50%, rgba(240, 180, 41, .12), transparent 75%), var(--bg); }
+.projects { background: linear-gradient(180deg, var(--bg), #140f04 35%, #140f04 65%, var(--bg)); }
+.shot, .terminal { background: #0e0b05; }
+.contact-card { background: radial-gradient(70% 90% at 0% 0%, #2a1f06, var(--card) 70%); }
+.card { border-color: rgba(240, 180, 41, .22); transition: box-shadow .35s, transform .25s ease-out; }
+.card:hover { box-shadow: 0 0 30px rgba(240, 180, 41, .2); }
+.btn-gold { background: linear-gradient(90deg, #f0b429, #ffd36a); box-shadow: 0 0 24px rgba(240, 180, 41, .45); }
+.btn-line { border-color: var(--gold); }
+@media (min-width: 861px) {
+  .menu { gap: 4px; padding: 5px; border: 1px solid var(--gold-soft); border-radius: 999px; background: rgba(8, 7, 4, .85); }
+  .menu a { padding: 5px 16px; border: 1px solid transparent; border-radius: 999px; }
+  .menu a::after { display: none; }
+  .menu a.active { border-color: var(--gold); color: var(--gold-light); box-shadow: 0 0 14px rgba(240, 180, 41, .35); }
+}
+.name { font-family: var(--body); font-weight: 800; font-size: clamp(3.4rem, min(6.4vw, 13vh), 6.6rem); line-height: 1.05; letter-spacing: -.035em; }
+.name .line { display: inline-block; margin-right: .2em; }
+.hero .hero-grid { position: relative; z-index: 1; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.hero .portrait.scene {
+  position: absolute; inset: var(--nav-h) 0 0 auto; width: 40vw; z-index: 0; border: 0; border-radius: 0; background: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 28%, #000 85%, transparent);
+}
+.hero .portrait.scene img { position: static; width: 100%; height: 100%; max-width: 100%; object-fit: cover; object-position: 50% 0; transform: none; }
+.hero .hero-visual { width: min(17vw, 290px); aspect-ratio: 1; justify-self: start; }
+.globe-core { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold-soft); background: radial-gradient(circle at 35% 35%, rgba(255, 211, 106, .45), rgba(240, 180, 41, .08) 60%, transparent 72%); }
+.has-3d .globe-core { visibility: hidden; }
+.hero .orbit { top: 40%; }
+/* Glowing stand under the globe */
+.hero-visual::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: -30%; height: 18%; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 34px var(--gold), inset 0 0 22px var(--gold-soft); animation: yr-pulse 3s ease-in-out infinite alternate; }
+@keyframes yr-pulse { from { opacity: .45; } }
+/* Moving gold dot wave */
+.hero-bg::after { content: ""; position: absolute; left: 0; bottom: -4%; width: 55%; height: 34%; background: radial-gradient(var(--gold) 1px, transparent 1.7px) 0 0 / 13px 11px; -webkit-mask-image: radial-gradient(100% 100% at 0 100%, #000, transparent 70%); mask-image: radial-gradient(100% 100% at 0 100%, #000, transparent 70%); transform-origin: left bottom; animation: yr-wave 6s ease-in-out infinite alternate; }
+@keyframes yr-wave { from { transform: skewY(5deg); } to { transform: skewY(-5deg) scaleY(1.25); } }
+.hero.is-offscreen .hero-bg::after, .hero.is-offscreen .hero-visual::after { animation-play-state: paused; }
+
+.media-frame { aspect-ratio: 3 / 2; border-radius: var(--radius); box-shadow: 0 0 44px rgba(240, 180, 41, .22); }
+.media-frame img { filter: none; object-position: 50% 0; }
+.contact-details > .avatar { display: block; width: 96px; height: 96px; padding: 0; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+
+@media (max-width: 860px) {
+  .hero { flex-direction: column; align-items: stretch; }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero .portrait.scene { position: relative; inset: auto; width: 100%; height: 52vh; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .hero .hero-visual { display: none; }
+}
