@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 
   <script>
@@ -97,6 +97,8 @@
         <div class="ring-line ring-b"></div>
       </div>
 
+      <figure class="portrait scene"><img src="assets/hero.webp" width="760" height="900" alt="AI-generated studio portrait of Yasir Rahim in a black shirt" fetchpriority="high"></figure>
+
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 class="name">
@@ -116,18 +118,7 @@
           </p>
         </div>
 
-        <div class="hero-visual">
-          <div class="orbit orbit-back" aria-hidden="true"></div>
-          <figure class="portrait">
-            <!-- If the cut-out photo is missing, the normal photo is used instead -->
-            <img src="assets/profile-cutout.webp" width="1080" height="1080"
-                 alt="Portrait of Yasir Rahim wearing a white collared shirt"
-                 fetchpriority="high"
-                 onerror="this.onerror=null;this.classList.add('is-photo');this.src='assets/profile.jpg';">
-          </figure>
-          <div class="orbit orbit-front" aria-hidden="true"></div>
-          <canvas class="orbit-3d" aria-hidden="true"></canvas>
-        </div>
+        <div class="hero-visual" aria-hidden="true"><div class="globe-core"></div><div class="orbit orbit-back"></div><div class="orbit orbit-front"></div><canvas class="orbit-3d"></canvas></div>
       </div>
 
       <a class="scroll-cue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
@@ -143,8 +134,8 @@
         <div class="about-grid">
           <figure class="about-media" data-reveal>
             <div class="media-frame">
-              <img src="assets/workspace.jpg" width="1200" height="800" loading="lazy" decoding="async"
-                   alt="Yasir Rahim seated at a desk with a code editor on the monitor behind him">
+              <img src="assets/gold-desk.jpg" width="1052" height="710" loading="lazy" decoding="async"
+                   alt="AI-generated artwork of Yasir Rahim at a desk with gold lighting">
             </div>
           </figure>
 
@@ -449,6 +440,7 @@
           </div>
 
           <address class="contact-details">
+            <img class="avatar" src="assets/profile.jpg" alt="Photo of Yasir Rahim" width="96" height="96" loading="lazy">
             <p class="who">Yasir Rahim</p>
             <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Karachi, Pakistan</span></p>
             <a href="mailto:yasirrahim1499@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>yasirrahim1499@gmail.com</span></a>
@@ -464,7 +456,7 @@
     <div class="wrap">
       <p class="motto">Designed with passion. Built with purpose.</p>
       <div class="footer-row">
-        <p>© 2026 Yasir Rahim. All Rights Reserved.</p>
+        <p>© 2026 Yasir Rahim. All Rights Reserved. Cinematic portraits are AI-generated.</p>
         <p class="footer-links">
           <a href="https://github.com/yasir-rahim" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:yasirrahim1499@gmail.com">Email</a>
