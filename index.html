@@ -10,13 +10,12 @@
   <meta name="author" content="Yasir Rahim">
   <meta name="theme-color" content="#0B0B0D">
 
-  <!-- Social sharing.
-       After publishing, change og:image to the full address, for example:
-       https://yasir-rahim.github.io/yasir-portfolio/assets/profile.jpg -->
+  <link rel="canonical" href="https://yasir-rahim.github.io/yasir-portfolio/">
+  <meta property="og:url" content="https://yasir-rahim.github.io/yasir-portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yasir Rahim | Aspiring Web Developer | IT Enthusiast">
   <meta property="og:description" content="Build. Learn. Grow. The portfolio of Yasir Rahim, Karachi, Pakistan.">
-  <meta property="og:image" content="assets/profile.jpg">
+  <meta property="og:image" content="https://yasir-rahim.github.io/yasir-portfolio/assets/profile.jpg">
   <meta name="twitter:card" content="summary">
 
   <!-- "YR" tab icon, written inline so no extra file is needed -->
@@ -43,6 +42,7 @@
 </head>
 
 <body>
+  <div class="loader" aria-hidden="true"><i></i><b>YR</b></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="cursor" aria-hidden="true"></div>
@@ -379,11 +379,11 @@
               </svg>
             </div>
             <div class="project-body">
-              <p class="project-meta"><span>Project 01</span><span class="status live">In progress</span></p>
+              <p class="project-meta"><span>Project 01</span><span class="status live">Live, still improving</span></p>
               <h3>Personal Portfolio Website</h3>
               <p>This website: a personal portfolio with scroll animation and a light 3D scene.</p>
               <p class="tags">HTML, CSS, AI-assisted JavaScript</p>
-              <div class="project-links"><p class="note">Code and live links will be added after publishing.</p></div>
+              <div class="project-links"><a class="btn btn-line" href="https://github.com/yasir-rahim/yasir-portfolio" target="_blank" rel="noopener noreferrer">View code</a><a class="btn btn-gold" href="https://yasir-rahim.github.io/yasir-portfolio/" target="_blank" rel="noopener noreferrer">Open website</a></div>
             </div>
           </article>
 
@@ -438,6 +438,7 @@
       <div class="wrap">
         <div class="card contact-card spotlight" data-reveal>
           <div class="contact-intro">
+            <div class="env" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></div>
             <h2 class="title" data-split>Get in touch</h2>
             <p>I am open to remote and on-site opportunities, and happy to hear from you.</p>
             <div class="actions">

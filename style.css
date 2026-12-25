@@ -450,3 +450,55 @@ code { font-family: var(--mono); color: var(--gold-light); background: rgba(212,
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .cursor { display: none; }
 }
+
+/* ---------- 16. Cinematic upgrade ---------- */
+/* Preloader: CSS only, so it can never get stuck waiting for a script */
+.loader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #000; pointer-events: none; animation: yr-out .35s ease .95s forwards; }
+.loader b { font: 500 2.3rem var(--display); color: var(--gold); animation: yr-in .6s ease both; }
+.loader i { position: absolute; width: 108px; height: 108px; border-radius: 50%; border: 1px solid var(--gold-soft); border-top-color: var(--gold-light); animation: yr-spin .9s linear 2; }
+@keyframes yr-out { to { opacity: 0; visibility: hidden; } }
+@keyframes yr-in { from { opacity: 0; scale: .8; } }
+@keyframes yr-spin { to { rotate: 360deg; } }
+
+/* Metallic surname with one light sweep */
+.name .line:last-child > span {
+  background: linear-gradient(105deg, #b8942a 25%, #d4af37 40%, #fff3c4 50%, #d4af37 60%, #b8942a 75%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: yr-sweep 1.8s ease 1.6s both;
+}
+@keyframes yr-sweep { from { background-position: 100% 0; } }
+
+/* Gold lines that draw themselves */
+.title[data-split]::after { content: ""; display: block; width: 72px; height: 1px; margin-top: 14px; background: var(--gold); transform-origin: left; transition: transform 1s var(--ease) .4s; }
+.reveal-on .title[data-split]:not(.is-in)::after { transform: scaleX(0); }
+.section::before { content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-soft), transparent); transform: scaleX(0); transition: transform 1.2s var(--ease); }
+.section.seen::before { transform: scaleX(1); }
+.about-text { position: relative; padding-left: 28px; }
+.about-text::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--gold-soft); transform: scaleY(0); transform-origin: top; transition: transform 1.6s var(--ease); }
+.about-text.seen::before { transform: scaleY(1); }
+
+/* About photo wipes into view */
+.reveal-on .about-media .media-frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease) .15s; }
+.reveal-on .about-media.is-in .media-frame { clip-path: inset(0); }
+
+/* Icons draw themselves, cards catch the light */
+.reveal-on [data-reveal] .icon { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.4s ease .3s, translate .35s var(--ease), rotate .5s var(--ease), scale .5s var(--ease); }
+.reveal-on [data-reveal].is-in .icon { stroke-dashoffset: 0; }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(240, 214, 131, .11), transparent 70%); }
+.tilt:hover::after { opacity: 1; }
+
+/* Large project numbers */
+.projects-track { counter-reset: project; }
+.project { counter-increment: project; }
+.shot { position: relative; }
+.shot::after { content: "0" counter(project); position: absolute; right: 20px; bottom: 4px; font: 400 4.5rem/1.1 var(--display); color: rgba(212, 175, 55, .3); }
+
+/* Contact envelope with orbit (spins only while visible) */
+.env { position: relative; display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 24px; border-radius: 50%; background: radial-gradient(rgba(212, 175, 55, .22), transparent 70%); }
+.env .icon { width: 32px; height: 32px; }
+.env::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold-soft); border-top-color: var(--gold-light); animation: yr-spin 7s linear infinite paused; }
+.seen .env::before { animation-play-state: running; }
+
+.dot { position: fixed; left: 0; top: 0; z-index: 151; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gold-light); pointer-events: none; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } }

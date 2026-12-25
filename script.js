@@ -193,7 +193,7 @@
 
     if (!hasGSAP || reduceMotion) return;
     const gsap = window.gsap;
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
+    gsap.timeline({ delay: 0.9, defaults: { ease: 'power4.out' } })
       .from('.portrait', { autoAlpha: 0, y: 40, scale: 0.95, duration: 1.4 }, 0)
       .from('.name .line > span', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.15)
       .from('[data-hero]', { autoAlpha: 0, y: 22, duration: 0.9, stagger: 0.09 }, 0.55);
@@ -277,6 +277,12 @@
           pin: true, scrub: 0.6, invalidateOnRefresh: true
         }
       });
+
+      // Previews drift inside their cards while the gallery moves
+      $$('.project .shot svg, .project .shot img').forEach((art) => gsap.fromTo(art, { xPercent: 7 }, {
+        xPercent: -7, ease: 'none',
+        scrollTrigger: { trigger: art.closest('.project'), containerAnimation: slide, start: 'left right', end: 'right left', scrub: true }
+      }));
 
       // Keyboard users: bring a focused card link into view
       function onFocus(event) {
@@ -441,6 +447,15 @@
 
     let ringA, ringB, beads = [];
 
+    // Low-poly floating shapes; spots are fractions of the half canvas
+    const spots = [[-0.84, 0.5], [0.84, 0.64], [-0.82, -0.3], [0.86, -0.1]];
+    const floaters = [new THREE.BoxGeometry(0.24, 0.24, 0.24), new THREE.IcosahedronGeometry(0.2),
+      new THREE.OctahedronGeometry(0.16), new THREE.BoxGeometry(0.14, 0.14, 0.14)].map((shape) => {
+      const mesh = new THREE.Mesh(shape, gold);
+      scene.add(mesh);
+      return mesh;
+    });
+
     function clearRings() {
       [ringA, ringB].forEach((ring) => {
         if (!ring) return;
@@ -460,6 +475,10 @@
       camera.aspect = width / height;
       camera.position.set(0, 0, (height / 100) / (2 * Math.tan(THREE.MathUtils.degToRad(15))));
       camera.updateProjectionMatrix();
+      floaters.forEach((mesh, i) => {
+        mesh.position.x = spots[i][0] * width / 200;
+        mesh.userData.y = spots[i][1] * height / 200;
+      });
 
       const w = portrait.offsetWidth / 100;
       const h = portrait.offsetHeight / 100;
@@ -525,6 +544,10 @@
         bead.mesh.position.set(Math.cos(angle) * bead.radius, Math.sin(angle) * bead.radius, 0);
         bead.mesh.rotation.y = time;
       });
+      floaters.forEach((mesh, i) => {
+        mesh.rotation.set(time * 0.3 + i, time * 0.4, 0);
+        mesh.position.y = mesh.userData.y + Math.sin(time * 0.8 + i * 2) * 0.12;
+      });
       dust.rotation.z = time * 0.015;
       renderer.render(scene, camera);
     }
@@ -568,6 +591,25 @@
     sync();
   }
 
+  /* ---------- Extras: drawn lines and cursor dot ---------- */
+  function initExtras() {
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('seen', e.isIntersecting)), { rootMargin: '0px 0px -15% 0px' });
+      $$('.section, .about-text').forEach((el) => seen.observe(el));
+    }
+    if (!finePointer || reduceMotion) return;
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot);
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      dot.style.opacity = 1;
+      dot.style.translate = e.clientX + 'px ' + e.clientY + 'px';
+    }, { passive: true });
+    root.addEventListener('mouseleave', () => { dot.style.opacity = 0; });
+  }
+
   /* ---------- 10. Start everything ---------- */
   run('smooth scroll', initSmoothScroll);
   run('navigation', initNavigation);
@@ -576,6 +618,7 @@
   run('scroll animations', initScrollAnimations);
   run('mouse effects', initPointerEffects);
   run('copy button', initCopy);
+  run('extras', initExtras);
 
   // The 3D scene waits until the page has finished loading.
   const start3D = () => setTimeout(() => run('3D', init3D), 300);

@@ -135,3 +135,14 @@ After it is live:
 - **No animations at all?** Check the internet connection, and check whether "reduce motion" is turned on in your system settings.
 - **Change not visible online?** Wait a few minutes, then press `Ctrl + F5`.
 - **Errors?** Press `F12` and open the **Console** tab.
+
+## Cinematic upgrade
+
+| Animation | Where to change it |
+|---|---|
+| YR preloader (about 1.3 s), metallic name sweep, drawn lines, photo wipe, icon drawing, card light, project numbers, envelope orbit | `style.css`, section 16 |
+| Floating 3D shapes | `script.js`, `floaters` |
+| Project preview drift | `script.js`, "Previews drift" |
+| Cursor dot, section lines | `script.js`, `initExtras` |
+
+Local test: double-click `index.html`. Publish: upload the changed files to the repository (Add file, Upload files, Commit changes), wait a few minutes, press `Ctrl + F5`.
