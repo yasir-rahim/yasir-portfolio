@@ -10,12 +10,13 @@
   <meta name="author" content="Yasir Rahim">
   <meta name="theme-color" content="#0B0B0D">
 
-  <link rel="canonical" href="https://yasir-rahim.github.io/yasir-portfolio/">
-  <meta property="og:url" content="https://yasir-rahim.github.io/yasir-portfolio/">
+  <!-- Social sharing.
+       After publishing, change og:image to the full address, for example:
+       https://yasir-rahim.github.io/yasir-portfolio/assets/profile.jpg -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yasir Rahim | Aspiring Web Developer | IT Enthusiast">
   <meta property="og:description" content="Build. Learn. Grow. The portfolio of Yasir Rahim, Karachi, Pakistan.">
-  <meta property="og:image" content="https://yasir-rahim.github.io/yasir-portfolio/assets/profile.jpg">
+  <meta property="og:image" content="assets/profile.jpg">
   <meta name="twitter:card" content="summary">
 
   <!-- "YR" tab icon, written inline so no extra file is needed -->
@@ -23,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 
   <script>
@@ -42,7 +43,6 @@
 </head>
 
 <body>
-  <div class="loader" aria-hidden="true"><i></i><b>YR</b></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="cursor" aria-hidden="true"></div>
@@ -97,8 +97,6 @@
         <div class="ring-line ring-b"></div>
       </div>
 
-      <figure class="portrait scene"><img src="assets/hero.webp" width="760" height="900" alt="AI-generated studio portrait of Yasir Rahim in a black shirt" fetchpriority="high"></figure>
-
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 class="name">
@@ -118,7 +116,18 @@
           </p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true"><div class="globe-core"></div><div class="orbit orbit-back"></div><div class="orbit orbit-front"></div><canvas class="orbit-3d"></canvas></div>
+        <div class="hero-visual">
+          <div class="orbit orbit-back" aria-hidden="true"></div>
+          <figure class="portrait">
+            <!-- If the cut-out photo is missing, the normal photo is used instead -->
+            <img src="assets/profile-cutout.webp" width="1080" height="1080"
+                 alt="Portrait of Yasir Rahim wearing a white collared shirt"
+                 fetchpriority="high"
+                 onerror="this.onerror=null;this.classList.add('is-photo');this.src='assets/profile.jpg';">
+          </figure>
+          <div class="orbit orbit-front" aria-hidden="true"></div>
+          <canvas class="orbit-3d" aria-hidden="true"></canvas>
+        </div>
       </div>
 
       <a class="scroll-cue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
@@ -134,8 +143,8 @@
         <div class="about-grid">
           <figure class="about-media" data-reveal>
             <div class="media-frame">
-              <img src="assets/gold-desk.jpg" width="1052" height="710" loading="lazy" decoding="async"
-                   alt="AI-generated artwork of Yasir Rahim at a desk with gold lighting">
+              <img src="assets/workspace.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                   alt="Yasir Rahim seated at a desk with a code editor on the monitor behind him">
             </div>
           </figure>
 
@@ -370,11 +379,11 @@
               </svg>
             </div>
             <div class="project-body">
-              <p class="project-meta"><span>Project 01</span><span class="status live">Live, still improving</span></p>
+              <p class="project-meta"><span>Project 01</span><span class="status live">In progress</span></p>
               <h3>Personal Portfolio Website</h3>
               <p>This website: a personal portfolio with scroll animation and a light 3D scene.</p>
               <p class="tags">HTML, CSS, AI-assisted JavaScript</p>
-              <div class="project-links"><a class="btn btn-line" href="https://github.com/yasir-rahim/yasir-portfolio" target="_blank" rel="noopener noreferrer">View code</a><a class="btn btn-gold" href="https://yasir-rahim.github.io/yasir-portfolio/" target="_blank" rel="noopener noreferrer">Open website</a></div>
+              <div class="project-links"><p class="note">Code and live links will be added after publishing.</p></div>
             </div>
           </article>
 
@@ -429,7 +438,6 @@
       <div class="wrap">
         <div class="card contact-card spotlight" data-reveal>
           <div class="contact-intro">
-            <div class="env" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></div>
             <h2 class="title" data-split>Get in touch</h2>
             <p>I am open to remote and on-site opportunities, and happy to hear from you.</p>
             <div class="actions">
@@ -440,7 +448,6 @@
           </div>
 
           <address class="contact-details">
-            <img class="avatar" src="assets/profile.jpg" alt="Photo of Yasir Rahim" width="96" height="96" loading="lazy">
             <p class="who">Yasir Rahim</p>
             <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Karachi, Pakistan</span></p>
             <a href="mailto:yasirrahim1499@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>yasirrahim1499@gmail.com</span></a>
@@ -456,7 +463,7 @@
     <div class="wrap">
       <p class="motto">Designed with passion. Built with purpose.</p>
       <div class="footer-row">
-        <p>© 2026 Yasir Rahim. All Rights Reserved. Cinematic portraits are AI-generated.</p>
+        <p>© 2026 Yasir Rahim. All Rights Reserved.</p>
         <p class="footer-links">
           <a href="https://github.com/yasir-rahim" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:yasirrahim1499@gmail.com">Email</a>

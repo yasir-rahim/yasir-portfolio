@@ -193,7 +193,7 @@
 
     if (!hasGSAP || reduceMotion) return;
     const gsap = window.gsap;
-    gsap.timeline({ delay: 0.9, defaults: { ease: 'power4.out' } })
+    gsap.timeline({ defaults: { ease: 'power4.out' } })
       .from('.portrait', { autoAlpha: 0, y: 40, scale: 0.95, duration: 1.4 }, 0)
       .from('.name .line > span', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.15)
       .from('[data-hero]', { autoAlpha: 0, y: 22, duration: 0.9, stagger: 0.09 }, 0.55);
@@ -277,12 +277,6 @@
           pin: true, scrub: 0.6, invalidateOnRefresh: true
         }
       });
-
-      // Previews drift inside their cards while the gallery moves
-      $$('.project .shot svg, .project .shot img').forEach((art) => gsap.fromTo(art, { xPercent: 7 }, {
-        xPercent: -7, ease: 'none',
-        scrollTrigger: { trigger: art.closest('.project'), containerAnimation: slide, start: 'left right', end: 'right left', scrub: true }
-      }));
 
       // Keyboard users: bring a focused card link into view
       function onFocus(event) {
@@ -418,7 +412,7 @@
   function buildOrbit() {
     const THREE = window.THREE;
     const holder = $('.hero-visual');
-    const portrait = $('.globe-core');
+    const portrait = $('.portrait');
     const canvas = $('.orbit-3d');
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -431,11 +425,11 @@
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));
     const warm = new THREE.DirectionalLight(0xffe6a8, 1.5);
     warm.position.set(-3, 4, 5);
-    const cool = new THREE.DirectionalLight(0xffb020, 1.2);
+    const cool = new THREE.DirectionalLight(0x4a6cd4, 1.2);
     cool.position.set(5, -1, -3);
     scene.add(warm, cool);
 
-    const gold = new THREE.MeshStandardMaterial({ color: 0xf0b429, metalness: 0.55, roughness: 0.32, emissive: 0x3d2c06 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.55, roughness: 0.32, emissive: 0x3d2c06 });
     const orbit = new THREE.Group();
     scene.add(orbit);
 
@@ -445,32 +439,7 @@
     occluder.renderOrder = -1;
     scene.add(occluder);
 
-    // Dotted gold globe: rough continents as ovals [lat, lon, half-height, half-width]
-    const land = [[8, 20, 32, 25], [52, 15, 15, 28], [48, 90, 26, 60], [22, 78, 14, 10], [45, -100, 22, 36], [-15, -60, 30, 17], [-25, 134, 13, 20]];
-    const dots = [], rad = Math.PI / 180;
-    for (let la = -80; la <= 80; la += 4) {
-      for (let lo = -180; lo < 180; lo += 4 / Math.cos(la * rad)) {
-        if (land.some(([a, o, y, x]) => ((la - a) / y) ** 2 + ((lo - o) / x) ** 2 < 1)) {
-          dots.push(Math.cos(la * rad) * Math.sin(lo * rad), Math.sin(la * rad), Math.cos(la * rad) * Math.cos(lo * rad));
-        }
-      }
-    }
-    const landShape = new THREE.BufferGeometry();
-    landShape.setAttribute('position', new THREE.Float32BufferAttribute(dots, 3));
-    const globe = new THREE.Points(landShape, new THREE.PointsMaterial({ color: 0xffd36a, size: 0.04 }));
-    globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xf0b429, wireframe: true, transparent: true, opacity: 0.14 })));
-    scene.add(globe);
-
     let ringA, ringB, beads = [];
-
-    // Low-poly floating shapes; spots are fractions of the half canvas
-    const spots = [[-0.84, 0.5], [0.84, 0.64], [-0.82, -0.3], [0.86, -0.1]];
-    const floaters = [new THREE.BoxGeometry(0.24, 0.24, 0.24), new THREE.IcosahedronGeometry(0.2),
-      new THREE.OctahedronGeometry(0.16), new THREE.BoxGeometry(0.14, 0.14, 0.14)].map((shape) => {
-      const mesh = new THREE.Mesh(shape, gold);
-      scene.add(mesh);
-      return mesh;
-    });
 
     function clearRings() {
       [ringA, ringB].forEach((ring) => {
@@ -491,10 +460,6 @@
       camera.aspect = width / height;
       camera.position.set(0, 0, (height / 100) / (2 * Math.tan(THREE.MathUtils.degToRad(15))));
       camera.updateProjectionMatrix();
-      floaters.forEach((mesh, i) => {
-        mesh.position.x = spots[i][0] * width / 200;
-        mesh.userData.y = spots[i][1] * height / 200;
-      });
 
       const w = portrait.offsetWidth / 100;
       const h = portrait.offsetHeight / 100;
@@ -502,15 +467,16 @@
       const centreY = -(portrait.offsetHeight / 2 - canvas.offsetTop - height / 2) / 100;
 
       const arch = new THREE.Shape();
-      arch.absarc(0, 0, w / 2, 0, Math.PI * 2);
+      arch.moveTo(-w / 2, -h / 2);
+      arch.lineTo(-w / 2, h / 2 - w / 2);
+      arch.absarc(0, h / 2 - w / 2, w / 2, Math.PI, 0, true);
+      arch.lineTo(w / 2, -h / 2);
       occluder.geometry.dispose();
       occluder.geometry = new THREE.ShapeGeometry(arch, 40);
       occluder.position.set(centreX, centreY, 0);
 
       clearRings();
-      orbit.position.set(centreX, centreY, 0);
-      globe.position.set(centreX, centreY, 0);
-      globe.scale.setScalar(w / 2);
+      orbit.position.set(centreX, centreY - h * 0.23, 0);
 
       ringA = new THREE.Mesh(new THREE.TorusGeometry(w * 0.63, 0.017, 8, 140), gold);
       ringA.rotation.set(-1.34, -0.04, -0.13);
@@ -535,7 +501,7 @@
     }
     const dustGeometry = new THREE.BufferGeometry();
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(points, 3));
-    const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({ color: 0xf0b429, size: 0.035, transparent: true, opacity: 0.55 }));
+    const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({ color: 0xd4af37, size: 0.035, transparent: true, opacity: 0.55 }));
     scene.add(dust);
 
     let mouseX = 0, mouseY = 0, time = 0;
@@ -559,11 +525,6 @@
         bead.mesh.position.set(Math.cos(angle) * bead.radius, Math.sin(angle) * bead.radius, 0);
         bead.mesh.rotation.y = time;
       });
-      floaters.forEach((mesh, i) => {
-        mesh.rotation.set(time * 0.3 + i, time * 0.4, 0);
-        mesh.position.y = mesh.userData.y + Math.sin(time * 0.8 + i * 2) * 0.12;
-      });
-      globe.rotation.set(0.3, time * 0.35 + mouseX, 0);
       dust.rotation.z = time * 0.015;
       renderer.render(scene, camera);
     }
@@ -607,25 +568,6 @@
     sync();
   }
 
-  /* ---------- Extras: drawn lines and cursor dot ---------- */
-  function initExtras() {
-    if ('IntersectionObserver' in window) {
-      const seen = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('seen', e.isIntersecting)), { rootMargin: '0px 0px -15% 0px' });
-      $$('.section, .about-text').forEach((el) => seen.observe(el));
-    }
-    if (!finePointer || reduceMotion) return;
-    const dot = document.createElement('div');
-    dot.className = 'dot';
-    dot.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(dot);
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      dot.style.opacity = 1;
-      dot.style.translate = e.clientX + 'px ' + e.clientY + 'px';
-    }, { passive: true });
-    root.addEventListener('mouseleave', () => { dot.style.opacity = 0; });
-  }
-
   /* ---------- 10. Start everything ---------- */
   run('smooth scroll', initSmoothScroll);
   run('navigation', initNavigation);
@@ -634,7 +576,6 @@
   run('scroll animations', initScrollAnimations);
   run('mouse effects', initPointerEffects);
   run('copy button', initCopy);
-  run('extras', initExtras);
 
   // The 3D scene waits until the page has finished loading.
   const start3D = () => setTimeout(() => run('3D', init3D), 300);
